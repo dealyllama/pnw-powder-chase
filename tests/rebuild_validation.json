@@ -1,0 +1,77 @@
+{
+  "target": "/home/dealyllama/dev/pnw-powder-chase/rebuild",
+  "base": "http://127.0.0.1:8771/",
+  "items": [
+    {
+      "id": 0,
+      "name": "required globals/functions reachable",
+      "pass": true,
+      "detail": "all present"
+    },
+    {
+      "id": 1,
+      "name": "home: 7 resort rows + logo",
+      "pass": true,
+      "detail": "rows=7 logoKids=1 logoText=\"PNW Powder Chase\""
+    },
+    {
+      "id": 2,
+      "name": "selectResort: 4 mode choices + run names",
+      "pass": true,
+      "detail": "choices=4 runNames=true"
+    },
+    {
+      "id": 3,
+      "name": "all 4 modes start + pos advances",
+      "pass": true,
+      "detail": "[{\"mode\":0,\"startPhase\":\"ski\",\"advanced\":true,\"pos\":1},{\"mode\":1,\"startPhase\":\"ski\",\"advanced\":true,\"pos\":2},{\"mode\":2,\"startPhase\":\"ski\",\"advanced\":true,\"pos\":2},{\"mode\":3,\"startPhase\":\"ski\",\"advanced\":true,\"pos\":2}]"
+    },
+    {
+      "id": 4,
+      "name": "score persists to localStorage (pb00)",
+      "pass": true,
+      "detail": "pb00=4799"
+    },
+    {
+      "id": 5,
+      "name": "park mode builds features",
+      "pass": true,
+      "detail": "{\"mode\":3,\"stations\":null,\"parkObjs\":null,\"parkFeatures\":16,\"lengthRun\":1014}"
+    },
+    {
+      "id": 6,
+      "name": "Alaska mode runs (+poster)",
+      "pass": true,
+      "detail": "{\"run\":{\"alaska\":true,\"take\":1,\"phase\":\"ski\"},\"advanced\":true,\"poster\":{\"phase\":\"end\",\"hasMoviePrint\":true,\"srcLen\":63,\"srcHead\":\"blob:http://\",\"keepPrint\":true}}"
+    },
+    {
+      "id": 7,
+      "name": "gear persistence recolors skier (colors read from localStorage)",
+      "pass": true,
+      "detail": "{\"colors\":[\"#ff0000\",\"#00ff00\",\"#0000ff\"],\"powderGear\":\"[\\\"#ff0000\\\",\\\"#00ff00\\\",\\\"#0000ff\\\"]\"}"
+    },
+    {
+      "id": 8,
+      "name": "controls update vx/lean",
+      "pass": true,
+      "detail": "{\"right\":{\"vx\":12.976779810006748,\"lean\":0.9993428582436862,\"x\":4.1167537860210945},\"left\":{\"vx\":-12.938217170685114,\"lean\":-0.9981696131550019}}"
+    },
+    {
+      "id": 9,
+      "name": "no console errors / uncaught exceptions",
+      "pass": true,
+      "detail": "0 exceptions, 0 console errors, 0 log errors"
+    }
+  ],
+  "contract": null,
+  "console": {
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "logErrors": 0,
+    "exceptionSamples": [],
+    "consoleErrorSamples": []
+  },
+  "passed": 10,
+  "failed": 0,
+  "assetsCopied": []
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>PNW Powder Chase</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="screenGame"></canvas>
+
+<div id="home">
+  <div id="menu">
+    <svg id="logo" viewBox="0 0 370 83" role="img" aria-label="PNW Powder Chase"></svg>
+    <div id="list"></div>
+    <button id="shoot" class="row" type="button">Warren Miller Movie Shoot<b>›</b></button>
+    <button id="gear" class="gold" type="button">⚙ Customize gear</button>
+  </div>
+</div>
+
+<div id="play" hidden>
+  <div id="hud" hidden></div>
+  <div id="intro" hidden></div>
+  <button id="skip" type="button" hidden>Skip ride »</button>
+  <div id="controls">
+    <button id="ctlL" type="button" data-k="ArrowLeft">◀</button>
+    <button id="ctlR" type="button" data-k="ArrowRight">▶</button>
+    <button type="button" data-k="ArrowDown">Brake</button>
+    <button type="button" data-k="Space">Jump</button>
+  </div>
+</div>
+
+<div id="top">
+  <button id="audioBtn" type="button" aria-label="Toggle sound">🔊</button>
+  <button id="help" type="button" aria-label="Help">?</button>
+</div>
+
+<div id="overlay" hidden>
+  <div id="card" class="panel"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

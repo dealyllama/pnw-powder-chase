@@ -1,3 +1,7 @@
 # generated-content-danger-will-robinson
 *.log
 __pycache__/
+# rebuild assets are copied from mirror/ by the harness (tests/rebuild_harness.mjs copyAssets)
+rebuild/*.webp
+rebuild/*.ttf
+rebuild/apres/

@@ -137,7 +137,7 @@ function makeCollector(cdp) {
     } else if (method === 'Runtime.consoleAPICalled' && params.type === 'error') {
       state.consoleErrors.push((params.args || []).map(a => a.value !== undefined ? a.value : (a.description || a.type)).join(' '));
     } else if (method === 'Log.entryAdded' && params.entry.level === 'error') {
-      state.logErrors.push(params.entry.text);
+      state.logErrors.push((params.entry.text || '') + ' @ ' + (params.entry.url || ''));
     }
   });
   state.filtered = () => {
@@ -230,14 +230,18 @@ async function runChecklist(cdp) {
   // item 5 — park mode builds features from plan
   const park = await ev(`(() => {
     home(); ride(3);
-    let stations = null, parkObjs = null;
-    try { stations = (typeof stations !== 'undefined' && stations.length) || null; } catch {}
-    try { parkObjs = (typeof objects !== 'undefined' && objects.filter(o=>o.type==='park').length) || null; } catch {}
+    // NB: locals are prefixed 'n' so they do NOT shadow the globals being probed
+    // (a same-named 'let parkFeatures = null' would make the typeof probe read the local and
+    //  null.length would throw into the catch, masking the real value).
+    let nStations = null, nParkObjs = null, nParkFeatures = null;
+    try { nStations = (typeof stations !== 'undefined' && stations.length) || null; } catch {}
+    try { nParkObjs = (typeof objects !== 'undefined' && objects.filter(o=>o.type==='park').length) || null; } catch {}
+    try { nParkFeatures = (typeof parkFeatures !== 'undefined' && parkFeatures.length) || null; } catch {}
     const built = (typeof lengthRun !== 'undefined') ? lengthRun : null;
-    return JSON.stringify({ mode, stations, parkObjs, lengthRun: built });
+    return JSON.stringify({ mode, stations: nStations, parkObjs: nParkObjs, parkFeatures: nParkFeatures, lengthRun: built });
   })()`);
   const parkObj = JSON.parse(park);
-  const parkPass = parkObj.mode === 3 && (parkObj.stations > 0 || parkObj.parkObjs > 0 || (parkObj.lengthRun > 0));
+  const parkPass = parkObj.mode === 3 && (parkObj.parkFeatures > 0 || parkObj.stations > 0 || parkObj.parkObjs > 0 || (parkObj.lengthRun > 0));
   add(5, 'park mode builds features', parkPass, JSON.stringify(parkObj));
 
   // item 6 — Alaska mode runs (+ best-effort poster)
@@ -250,18 +254,21 @@ async function runChecklist(cdp) {
     const s = await ev(`JSON.stringify({pos, alaska, take, akDrops: (typeof ak!=='undefined'?ak.drops:null)})`);
     const o = JSON.parse(s); return o.pos > 1 ? o : false;
   }, 4000, 100);
-  // best-effort poster: force Alaska finish, look for poster img / keepPrint
+  // poster: force Alaska finish, then wait for the ASYNC blob to actually land on the img
+  // (printPoster -> Image.onload -> paintPoster -> canvas.toBlob -> mp.src). The original wait
+  // matched the moment the modal existed, before toBlob fired - a harness race, not a bug.
   await ev(`(() => { try { pos = 1e7; } catch {} })()`);
   const poster = await waitFor(async () => {
     const s = await ev(`(() => {
       const mp = document.getElementById('moviePrint');
       const kp = document.getElementById('keepPrint');
-      return JSON.stringify({ phase, hasMoviePrint: !!mp, movieSrc: mp ? (mp.getAttribute('src')||'').slice(0,24) : null, keepPrint: !!kp && !kp.hidden });
+      return JSON.stringify({ phase, hasMoviePrint: !!mp, srcLen: mp ? (mp.getAttribute('src')||'').length : -1, srcHead: mp ? (mp.getAttribute('src')||'').slice(0,12) : null, keepPrint: !!kp && !kp.hidden });
     })()`);
-    const o = JSON.parse(s); return (o.phase === 'end' && o.hasMoviePrint) ? o : false;
-  }, 6000, 200);
-  add(6, 'Alaska mode runs (+poster)', !!alObj.alaska && alObj.take >= 1 && !!alaskaAdvanced,
-      JSON.stringify({ run: alObj, advanced: !!alaskaAdvanced, poster: poster || 'poster not observed' }));
+    const o = JSON.parse(s);
+    return (o.phase === 'end' && o.srcLen > 0 && o.keepPrint) ? o : false;
+  }, 12000, 250);
+  add(6, 'Alaska mode runs (+poster)', !!alObj.alaska && alObj.take >= 1 && !!alaskaAdvanced && !!poster,
+      JSON.stringify({ run: alObj, advanced: !!alaskaAdvanced, poster: poster || 'poster src not set within 12s' }));
 
   // item 7 — gear persistence (read path: set powderGear, reload, colors applied)
   await ev(`localStorage.setItem('powderGear', JSON.stringify(['#ff0000','#00ff00','#0000ff']))`);
