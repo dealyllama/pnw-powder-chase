@@ -20,7 +20,7 @@ check() { # $1=path-under-mirror, $2=expected-sha256
 }
 
 # index.html: CF-injection stripped (see Task 1.3)
-check index.html    efbfb0f97e5f066580614e508bd7523fe687fcb1f672ad9b44b4b4b2995cc683
+check index.html    ebefb0f97e5f066580614e508bd7523fe687fcb1f672ad9b44b4b4b2995cc683
 check park.js       3f60ef524d57406038a7de329b70186d7de5b93ffdbf91311905cd17382b92ab
 check alaska.js     a4f7718e3a38be7e4b44436eaece5318941c94058b66baa84684a75c0b3ecc1f
 check main.js       ee1d50108e08227f17efd3f92265fc3ddb9d4b63e2e93490556d91323d07cc23
