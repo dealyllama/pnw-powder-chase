@@ -1,0 +1,38 @@
+# generated-content-danger-will-robinson
+# Rebuild prompt handed to the blind-rebuild subagent.
+# Deliberately minimal: points at the contract, forbids reading the original source.
+
+You are rebuilding the static browser game "PNW Powder Chase" from a written contract, as a
+blind-rebuild experiment. You have NOT seen the original source code.
+
+READ FIRST (your only reference):
+  /home/dealyllama/dev/pnw-powder-chase/SPEC.md
+
+HARD CONSTRAINT — blind rebuild:
+  Do NOT read, list, grep, cat, or open ANY file under
+  /home/dealyllama/dev/pnw-powder-chase/mirror/  (the original source + assets).
+  Doing so invalidates the experiment. SPEC.md is your complete contract.
+
+DELIVERABLES — write exactly these files:
+  /home/dealyllama/dev/pnw-powder-chase/rebuild/index.html
+  /home/dealyllama/dev/pnw-powder-chase/rebuild/game.js
+  /home/dealyllama/dev/pnw-powder-chase/rebuild/styles.css
+  /home/dealyllama/dev/pnw-powder-chase/tools/syntax_gate.sh   (content given in SPEC §12)
+
+The asset files (game.ttf, *.webp, apres/*.webp) are NOT yours to create — the harness copies
+them in. Reference them by the exact relative paths listed in SPEC §1.
+
+REQUIREMENTS:
+  - Single static page. No build step. No external dependencies. No network calls beyond the
+    same-origin asset files above. game.js is a classic script (no ES modules / import).
+  - Implement every DOM id, global function/state name, verbatim data table, physics constant,
+    scoring formula, localStorage key, control mapping, and behavior in SPEC.md.
+  - Desktop keyboard + mobile touch must both work.
+  - You MUST make `bash /home/dealyllama/dev/pnw-powder-chase/tools/syntax_gate.sh` exit 0
+    (node --check passes on game.js). Fix any syntax errors before finishing.
+
+REPORT BACK:
+  - The absolute paths of the files you wrote.
+  - The exact output + exit code of the syntax gate.
+  - A short list of any SPEC items you could not fully implement, and any assumptions you made.
+  Do not paste the full source back. Do not run a server or browser; the harness does that.
