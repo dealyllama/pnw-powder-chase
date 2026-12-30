@@ -14,7 +14,7 @@ ever seeing the original source?
 |---|---|
 | **Reference** | `mirror/` — byte-faithful copy of the live game (16 files, SHA-256 verified, `tests/verify_mirror.sh` green) |
 | **Contract** | `SPEC.md` (27.6 KB) — derived from disk-verified source; DOM ids, global JS contract, verbatim data tables, physics constants, scoring formulas, localStorage keys, control mappings |
-| **Builder** | Hermes subagent `sa-0-a294e3ff`, model `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_S` (Qwen4-35B-A3B MoE, ~2-bit quant), served by Anansai @ `100.68.192.18:8888` |
+| **Builder** | Hermes subagent `sa-0-a294e3ff`, model `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_S` (Qwen4-35B-A3B MoE, ~2-bit quant), served by Anansai (an Unsloth Studio box on the home tailnet) |
 | **Blind constraint** | The builder was forbidden from reading `mirror/` — SPEC.md was its only reference |
 | **Runtime** | 3377 s (~56 min), 11 API calls, **1 build pass** |
 | **Output** | `rebuild/index.html`, `rebuild/game.js` (2044 lines / 64 KB), `rebuild/styles.css`, `tools/syntax_gate.sh` |
