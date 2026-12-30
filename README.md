@@ -84,7 +84,7 @@ The pattern that produced this result: **symptom → evidence → constrained fi
 
 | Path | What it is |
 |---|---|
-| `rebuild/` | **the game** — the same build that's live at the link above |
+| `docs/` | **the game** — served at the link above (was `rebuild/` during the experiment) |
 | `SPEC.md` | the rebuild contract: DOM ids, global JS API, verbatim data tables, physics constants, scoring formulas |
 | `prompts/` | the exact prompt the builder model received |
 | `tests/rebuild_harness.mjs` | behavior harness — raw CDP against headless Chromium, zero npm installs |
@@ -98,9 +98,9 @@ The original game is a ChatGPT-built static site (snapshotted 2026-12-29 for ref
 
 ```bash
 # play
-python3 -m http.server 8080 --directory rebuild     # open http://localhost:8080
+python3 -m http.server 8080 --directory docs     # open http://localhost:8080
 
 # re-run the behavior validation (Node 22 + a Chromium binary; the harness
 # hardcodes its Chromium path near the top — point it at your own build)
-node tests/rebuild_harness.mjs --target rebuild --port 8771
+node tests/rebuild_harness.mjs --target docs --port 8771
 ```
