@@ -49,7 +49,7 @@ ever seeing the original source?
 - **Structure:** single `game.js` vs. the original's three scripts (`park.js` / `alaska.js` / `main.js`)
 - **Internals:** rebuild uses `var` globals + a consolidated `parkFeatures[]`; the original uses `stations[]` + `objects[]` tagged `type:'park'`. Same observable output, different data model
 - **Accessibility:** the rebuild's logo exposes the text "PNW Powder Chase"; the original's logo is SVG paths only (no text hook). The rebuild is *more* accessible here
-- **Not measured:** pixel-level visual fidelity (rendering technique, mountain/skier shapes, particle effects). The behavior harness does not judge visuals — a human side-by-side play would be needed for that
+- **Visual fidelity:** a post-publish screenshot gate (identical timestamps, both builds) found home ✓, groomer ✓ with two minor sprite artifacts, and one real defect — Alaska mode renders a blank slope with the skier dangling on a drop line (game state advances; only pixels expose it). See README → Known visual defects
 
 ## Fix-loop log
 
@@ -63,7 +63,7 @@ ever seeing the original source?
 
 - The `pb00 = 4799` identity is partly a consequence of the forced-finish test (`pos = 1e7` → `elapsed ≈ 0` → `score ≈ lengthRun*4`). It confirms the scoring formula and `lengthRun` match, not full-run gameplay balance.
 - Single subagent run; no variance/consistency measurement across repeated builds.
-- The checklist verifies functional contracts, not visual or "feel" fidelity.
+- The checklist verifies functional contracts, not visual or "feel" fidelity — the visual gate above marks the honest boundary of the 10/10 claim.
 
 ## Reproduce
 
